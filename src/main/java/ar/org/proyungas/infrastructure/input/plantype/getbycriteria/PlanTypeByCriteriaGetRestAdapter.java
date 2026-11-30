@@ -27,7 +27,7 @@ import lombok.extern.slf4j.Slf4j;
 @RestController
 @RequestMapping("/plan-type")
 @AllArgsConstructor
-public class PlanTypeByCriteriaGetAdapter {
+public class PlanTypeByCriteriaGetRestAdapter {
 	
     private final PlanTypeByCriteriaFinder finder;
     private final PlanTypeByCriteriaGetMapper mapper;

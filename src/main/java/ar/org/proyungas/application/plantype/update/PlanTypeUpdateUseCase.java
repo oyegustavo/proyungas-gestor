@@ -8,10 +8,12 @@ import org.springframework.stereotype.Component;
 import ar.org.proyungas.domain.models.AuditLog;
 import ar.org.proyungas.domain.models.PlanType;
 import ar.org.proyungas.domain.models.PlanTypeHistory;
+import ar.org.proyungas.domain.models.User;
 import ar.org.proyungas.domain.output.action.AuditLogOutputPort;
 import ar.org.proyungas.domain.output.plantype.PlanTypeByIdFinderOutputPort;
 import ar.org.proyungas.domain.output.plantype.PlanTypeUpdateOutputPort;
 import ar.org.proyungas.domain.output.plantypehistory.PlanTypeHistoryOutputPort;
+import ar.org.proyungas.domain.output.user.UserByUsernameOutputPort;
 import ar.org.proyungas.shared.infrastructure.input.ErrorCode;
 import ar.org.proyungas.shared.infrastructure.input.InetAddressException;
 import ar.org.proyungas.shared.infrastructure.utils.CurrentUserUtils;
@@ -32,6 +34,7 @@ public class PlanTypeUpdateUseCase implements PlanTypeUpdater{
     private final PlanTypeByIdFinderOutputPort planTypeByIdFinderOutputPort;
     private final JsonSerializerUtils jsonSerializerUtils;
     private final PlanTypeHistoryOutputPort planTypeHistoryOutputPort;
+    private final UserByUsernameOutputPort userByUsernameOutputPort;
 
 	@Override
 	public void perform(PlanTypeUpdateCommand command, UUID planTypeId, HttpServletRequest request) {
@@ -52,8 +55,10 @@ public class PlanTypeUpdateUseCase implements PlanTypeUpdater{
 			throw new InetAddressException(ErrorCode.INET_ADDRESS_ERROR);
 		}
         
+        String username = CurrentUserUtils.getUsername(request);
+        
         AuditLog auditLog = AuditLog.builder()
-                .username(CurrentUserUtils.getUsername(request))
+                .username(username)
                 .actionType("UPDATE")
                 .entityType("PlanType")
                 .entityId(existingPlanType.getId())
@@ -65,11 +70,14 @@ public class PlanTypeUpdateUseCase implements PlanTypeUpdater{
 
         auditLogOutputPort.perform(auditLog);
         
+        User user = userByUsernameOutputPort.peform(username);
+        
         PlanTypeHistory planTypeHistory = PlanTypeHistory.builder()
         		.action("UPDATED")
-        		.comments(command.getComments())
+        		.comments("updated")
         		.planType(updatedPlanType)
         		.previousData(previousJson)
+        		.user(user)
         		.build();
         
         planTypeHistoryOutputPort.perform(planTypeHistory);

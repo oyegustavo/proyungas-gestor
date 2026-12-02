@@ -25,7 +25,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @RestController
-@RequestMapping("/action/filter/")
+@RequestMapping("/action")
 @AllArgsConstructor
 public class ActionByCriteriaGetAdapter {
 	   private final ActionByCriteriaFinder actionByCriteriaFinder;
@@ -40,7 +40,7 @@ public class ActionByCriteriaGetAdapter {
 	            @ApiResponse(responseCode = "500", description = "Internal Error", content = @Content),
 	            @ApiResponse(responseCode = "503", description = "Service unavailable", content = @Content)
 	    })
-	    @GetMapping
+	    @GetMapping("/filter")
 	    public ResponseEntity<PageResult<ActionByCriteriaGetResponse>> perform(
 	            @RequestParam(name = "size", required = false, defaultValue = "10") int size,
 	            @RequestParam(name = "page", required = false, defaultValue = "1") int page,

@@ -13,6 +13,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -28,7 +29,7 @@ public class ActionUpdateRestAdapter {
 
     private final ActionUpdateRestMapper actionUpdateRestMapper;
 
-    @Operation(summary = "Action Update", tags = "Action")
+    @Operation(summary = "Action Update", tags = "Action", security = @SecurityRequirement(name = "bearerAuth"))
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Resource updated"),
             @ApiResponse(responseCode = "400", description = "Bad request", content = @Content),

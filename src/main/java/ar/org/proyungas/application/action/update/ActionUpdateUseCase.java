@@ -36,13 +36,14 @@ public class ActionUpdateUseCase implements ActionUpdater{
 	@Override
 	public void perform(ActionUpdateCommand command, String actionNumber, HttpServletRequest request) {
         log.info("Start performing ActionUpdateUseCase with data: {}", command);
-        if (!CurrentUserUtils.getUsername(request).equals(command.getApplicantId())) {
-			log.error("ERROR - this action belong to another applicant");
-			throw new ForbiddenActionApplicantException(ErrorCode.FORBIDDEN_ACTION_APPLICANT);
-		}
         
         Action existingAction = actionByActionNumberFinderOutputPort.perform(actionNumber);
         Action updatedAction = buildAction(command, existingAction);
+        
+        if (!CurrentUserUtils.getUsername(request).equals(existingAction.getApplicant().getUsername())) {
+			log.error("ERROR - this action belongs to another applicant");
+			throw new ForbiddenActionApplicantException(ErrorCode.FORBIDDEN_ACTION_APPLICANT);
+		}
         
         actionUpdateOutputPort.perform(buildAction(command, existingAction));
         

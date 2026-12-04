@@ -16,7 +16,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 public class ActionUpdateRequest {
-    String applicantId;
-    String uploadedById;
+    Integer applicantId;
+    Integer uploadedById;
     String derivativeStatus;
 }

@@ -1,5 +1,6 @@
 package ar.org.proyungas.infrastructure.input.vectoriallayer.update;
 
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
@@ -10,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import ar.org.proyungas.application.vectoriallayer.update.VectorialLayerUpdater;
+import ar.org.proyungas.application.layer.update.LayerUpdateDomainService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -26,7 +27,7 @@ import lombok.extern.slf4j.Slf4j;
 @AllArgsConstructor
 public class VectorialLayerUpdateRestAdapter {
 	
-    private final VectorialLayerUpdater vectorialLayerUpdater;
+    private final LayerUpdateDomainService updater;
 
     private final VectorialLayerUpdateRestMapper vectorialLayerUpdateRestMapper;
 
@@ -43,14 +44,12 @@ public class VectorialLayerUpdateRestAdapter {
     @PutMapping
     public ResponseEntity<Void> perform(
             @PathVariable UUID id,
-            @RequestBody @Valid VectorialLayerUpdateRequest vectorialLayerUpdateRequest,
+            @RequestBody @Valid List<VectorialLayerUpdateRequest> vectorialLayerUpdateRequests,
             HttpServletRequest request) {
     	
         log.info("Starting executing service PUT /vectorial-layer/{id} - REQUEST: {}",
-        		id, vectorialLayerUpdateRequest);
-
-        vectorialLayerUpdater.perform(
-        		vectorialLayerUpdateRestMapper.toCommand(vectorialLayerUpdateRequest), id, request);
+        		id, vectorialLayerUpdateRequests);
+        updater.perform(vectorialLayerUpdateRestMapper.toCommand(vectorialLayerUpdateRequests), id, request);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
 
     }

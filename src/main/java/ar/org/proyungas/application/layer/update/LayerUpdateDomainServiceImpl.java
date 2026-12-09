@@ -1,9 +1,11 @@
 package ar.org.proyungas.application.layer.update;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.stereotype.Component;
 
+import ar.org.proyungas.application.vectoriallayer.update.VectorialLayerUpdateCommand;
 import ar.org.proyungas.application.vectoriallayer.update.VectorialLayerUpdater;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.AllArgsConstructor;
@@ -17,10 +19,10 @@ public class LayerUpdateDomainServiceImpl implements LayerUpdateDomainService{
 	private final VectorialLayerUpdater vectorialLayerUpdater;
 
 	@Override
-	public void perform(List<LayerUpdaterDomainServiceCommand> commands, HttpServletRequest request) {
+	public void perform(List<VectorialLayerUpdateCommand> commands, UUID id,  HttpServletRequest request) {
         log.info("Start performing LayerUpdateDomainServiceImpl with data: {}", commands);
-        for (LayerUpdaterDomainServiceCommand layerUpdaterDomainServiceCommand : commands) {
-        	vectorialLayerUpdater.perform(layerUpdaterDomainServiceCommand.getCommand(), layerUpdaterDomainServiceCommand.getId(), request);
+        for (VectorialLayerUpdateCommand vectorialLayerUpdateCommand : commands) {
+        	vectorialLayerUpdater.perform(vectorialLayerUpdateCommand, id, request);
 		}
 	}
 

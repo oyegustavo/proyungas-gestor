@@ -1,5 +1,7 @@
 package ar.org.proyungas.infrastructure.input.vectoriallayer.create;
 
+import java.util.List;
+
 import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
 
@@ -12,6 +14,9 @@ public interface VectorialLayerCreateRestMapper {
 
     VectorialLayerCreateCommand toCommand(VectorialLayerCreateRequest request);
     VectorialLayerCreateResponse toResponse(VectorialLayerCreateResult result);
+    
+    List<VectorialLayerCreateCommand> toCommand(List<VectorialLayerCreateRequest> requests);
+    List<VectorialLayerCreateResponse> toResponse(List<VectorialLayerCreateResult> results);
 
     default LayerTemplateCreateCommand toCommand(LayerTemplateRequest request) {
         if (request == null) return null;

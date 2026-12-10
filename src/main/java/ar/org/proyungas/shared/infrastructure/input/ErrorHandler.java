@@ -85,6 +85,12 @@ public class ErrorHandler {
         return buildResponseError(HttpStatus.BAD_REQUEST, ErrorCode.AUDIT_LOG_BAD_REQUEST);
     }
     
+    @ExceptionHandler(TechnicalEvaluationBadRequestException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ResponseEntity<ErrorResponse> handle(TechnicalEvaluationBadRequestException ex) {
+        return buildResponseError(HttpStatus.BAD_REQUEST, ErrorCode.TECHNICAL_EVALUATION_BAD_REQUEST);
+    }
+    
     @ExceptionHandler(InvalidStatusProgressionException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ResponseEntity<ErrorResponse> handle(InvalidStatusProgressionException ex) {

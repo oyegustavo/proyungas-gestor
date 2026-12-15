@@ -47,7 +47,7 @@ public class TechnicalEvaluationUpdateRestAdapter {
             HttpServletRequest request) {
         log.info("Starting executing service PUT /technical-evaluation/{id} - REQUEST: {}", id, technicalEvaluationUpdateRequest);
 
-        updater.perform(mapper.toCommand(technicalEvaluationUpdateRequest), request);
+        updater.perform(mapper.toCommand(technicalEvaluationUpdateRequest).withId(id), request);
         
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
 

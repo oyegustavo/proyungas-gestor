@@ -24,11 +24,12 @@ public class TechnicalEvaluationUpdateJpaPersistenceAdapter implements Technical
 	private final TechnicalEvaluationJpaMapper mapper;
 	
 	@Override
-	public void perform(TechnicalEvaluation domain) {
+	public TechnicalEvaluation perform(TechnicalEvaluation domain) {
         log.info("Starting perform TechnicalEvaluationUpdateJpaPersistenceAdapter with data: {}", domain);
         try {
         	TechnicalEvaluationEntity entity = mapper.toEntity(domain);
         	repository.save(entity);
+        	return mapper.toDomain(entity);
         } catch (DataIntegrityViolationException e) {
             log.error("DataIntegrityViolationException while performing TechnicalEvaluationCreateJpaPersistenceAdapter with data {}", domain, e);
             throw new TechnicalEvaluationBadRequestException(ErrorCode.TECHNICAL_EVALUATION_BAD_REQUEST);

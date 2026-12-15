@@ -4,9 +4,11 @@ import java.util.UUID;
 
 import lombok.Builder;
 import lombok.Value;
+import lombok.With;
 
 @Builder
 @Value
+@With
 public class LayerVersion {
 	UUID id;
 	Integer versionNumber;
@@ -17,5 +19,6 @@ public class LayerVersion {
 	Long bytesSize;
 	String hashSha256;
 	String coordsSystem;
-	User uploadedById;
+	VectorialLayer layer;
+	User uploadedBy;
 }

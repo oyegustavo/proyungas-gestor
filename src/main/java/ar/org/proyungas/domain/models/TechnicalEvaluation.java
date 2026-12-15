@@ -5,15 +5,17 @@ import java.util.UUID;
 
 import lombok.Builder;
 import lombok.Value;
+import lombok.With;
 
 @Builder
 @Value
+@With
 public class TechnicalEvaluation {
-	    UUID id;
-	    LayerTemplate layer;
-	    UUID technicianId;
-	    LayerVersion layerVersion;
-	    String result;
-	    String observation;
-	    LocalDateTime createdAt;
+	UUID id;
+	VectorialLayer layer;
+	User technician;
+	LayerVersion layerVersion;
+	String result;
+	String observation;
+	LocalDateTime createdAt;
 }

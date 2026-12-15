@@ -51,7 +51,7 @@ public class VectorialLayerCreateUseCase implements VectorialLayerCreator{
 				.minioBucket(layerVersionCommand.getMinioBucket())
 				.minioPath(layerVersionCommand.getMinioPath())
 				.originalNumber(layerVersionCommand.getOriginalNumber())
-				.uploadedById(uploader)
+				.uploadedBy(uploader)
 				.versionNumber(layerVersionCommand.getVersionNumber())
 				.build();
 	}

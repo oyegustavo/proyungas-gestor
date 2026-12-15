@@ -1,8 +1,8 @@
 package ar.org.proyungas.infrastructure.input.evaluation.update;
 
 import java.time.LocalDateTime;
-import java.util.UUID;
 
+import ar.org.proyungas.infrastructure.input.action.create.UserRequest;
 import ar.org.proyungas.infrastructure.input.plantype.create.LayerTemplateRequest;
 import ar.org.proyungas.infrastructure.input.vectoriallayer.create.LayerVersionRequest;
 import lombok.AllArgsConstructor;
@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
 @Builder
 public class TechnicalEvaluationUpdateRequest {
     LayerTemplateRequest layer;
-    UUID technicianId;
+    UserRequest technician;
     LayerVersionRequest layerVersion;
     String result;
     String observation;

@@ -9,6 +9,5 @@ import ar.org.proyungas.domain.models.TechnicalEvaluation;
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface TechnicalEvaluationCreateMapper {
 	TechnicalEvaluationCreateResult toResult(TechnicalEvaluation domain);
-    @Mapping(target = "layerVersion.uploadedById", ignore = true)
 	TechnicalEvaluation toDomain(TechnicalEvaluationCreateCommand command);
 }

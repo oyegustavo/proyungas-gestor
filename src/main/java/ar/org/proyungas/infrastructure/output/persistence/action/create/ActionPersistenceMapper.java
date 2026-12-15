@@ -104,7 +104,7 @@ public interface ActionPersistenceMapper {
                 .bytesSize(entity.getBytesSize())
                 .hashSha256(entity.getHashSha256())
                 .coordsSystem(entity.getCoordsSystem())
-                .uploadedById(toUser(entity.getUploadedById()))
+                .uploadedBy(toUser(entity.getUploadedBy()))
                 .build();
     }
 

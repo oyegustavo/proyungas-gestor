@@ -65,7 +65,7 @@ public class LayerVersionEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="subido_por_id")
-    private UserEntity uploadedById;
+    private UserEntity uploadedBy;
 
     @CreatedDate
     @Column(name = "created_at", nullable = false)

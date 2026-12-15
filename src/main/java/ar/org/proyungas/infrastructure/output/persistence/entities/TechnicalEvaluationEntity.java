@@ -37,10 +37,11 @@ public class TechnicalEvaluationEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "capa_id", nullable = false)
-    private LayerTemplateEntity layer;
+    private VectorialLayerEntity layer;
 
-    @Column(name = "tecnico_id", nullable = false)
-    private UUID technicianId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "tecnico_id", nullable = false)
+    private UserEntity technician;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "version_capa_id", nullable = false)

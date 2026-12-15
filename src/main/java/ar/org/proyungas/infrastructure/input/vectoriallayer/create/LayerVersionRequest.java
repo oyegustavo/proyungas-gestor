@@ -14,7 +14,6 @@ import lombok.NoArgsConstructor;
 @Builder
 @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 public class LayerVersionRequest {
-	LayerTemplateRequest layerTemplate;
 	Integer versionNumber;
 	String formatt;
 	String originalNumber;

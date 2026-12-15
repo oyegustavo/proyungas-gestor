@@ -1,8 +1,8 @@
 package ar.org.proyungas.application.evaluation.update;
 
 import java.time.LocalDateTime;
-import java.util.UUID;
 
+import ar.org.proyungas.application.action.create.UserCommand;
 import ar.org.proyungas.application.plantype.create.LayerTemplateCommand;
 import ar.org.proyungas.application.vectoriallayer.create.LayerVersionCommand;
 import lombok.AllArgsConstructor;
@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class TechnicalEvaluationUpdateCommand {
     LayerTemplateCommand layer;
-    UUID technicianId;
+    UserCommand technician;
     LayerVersionCommand layerVersion;
     String result;
     String observation;

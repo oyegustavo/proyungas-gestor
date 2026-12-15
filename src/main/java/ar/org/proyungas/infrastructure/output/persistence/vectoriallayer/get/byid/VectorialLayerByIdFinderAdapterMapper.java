@@ -10,5 +10,6 @@ import ar.org.proyungas.infrastructure.output.persistence.entities.VectorialLaye
 public interface VectorialLayerByIdFinderAdapterMapper {
     @Mapping(target = "action", ignore = true)
     @Mapping(target = "versions", ignore = true)
+    @Mapping(target = "currentVersion", ignore = true)
     VectorialLayer toDomain(VectorialLayerEntity entity);
 }

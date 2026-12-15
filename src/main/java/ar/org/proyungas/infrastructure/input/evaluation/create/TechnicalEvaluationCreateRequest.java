@@ -1,9 +1,8 @@
 package ar.org.proyungas.infrastructure.input.evaluation.create;
 
-import java.time.LocalDateTime;
-import java.util.UUID;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
-import ar.org.proyungas.infrastructure.input.plantype.create.LayerTemplateRequest;
+import ar.org.proyungas.infrastructure.input.action.create.UserRequest;
 import ar.org.proyungas.infrastructure.input.vectoriallayer.create.LayerVersionRequest;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -15,10 +14,10 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Builder
 public class TechnicalEvaluationCreateRequest {
-    LayerTemplateRequest layer;
-    UUID technicianId;
+	VectorialLayerRequest layer;
+    UserRequest technician;
+    @JsonProperty("layer_version")
     LayerVersionRequest layerVersion;
     String result;
     String observation;
-    LocalDateTime createdAt;
 }

@@ -103,6 +103,12 @@ public class ErrorHandler {
         return buildResponseError(HttpStatus.BAD_REQUEST, ErrorCode.INVALID_VECTORIAL_LAYER_ERROR);
     }
     
+    @ExceptionHandler(LayerVersionBadRequestException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ResponseEntity<ErrorResponse> handle(LayerVersionBadRequestException ex) {
+        return buildResponseError(HttpStatus.BAD_REQUEST, ErrorCode.INVALID_LAYER_VERSION_ERROR);
+    }
+    
     @ExceptionHandler(EmailNotificationBadRequestException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ResponseEntity<ErrorResponse> handle(EmailNotificationBadRequestException ex) {

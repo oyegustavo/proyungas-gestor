@@ -15,7 +15,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class LayerVersionCommand {
 	UUID id;
-	LayerTemplateCommand layerTemplate;
 	Integer versionNumber;
 	String formatt;
 	String originalNumber;

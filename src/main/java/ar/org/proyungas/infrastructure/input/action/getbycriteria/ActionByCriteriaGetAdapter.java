@@ -52,9 +52,10 @@ public class ActionByCriteriaGetAdapter {
 	            	    examples = {
 	            	        @ExampleObject(name = "actionNumber contains operation", value = "{\"actionNumber\":\"contains:Alf\"}"),
 	            	        @ExampleObject(name = "propertyOwner equals operation", value = "{\"propertyOwner\":\"equals:12-34567876-9\"}"),
+	            	        @ExampleObject(name = "derivativeStatus equals operation", value = "{\"derivativeStatus\":\"equals:PENDING\"}"),
 	            	        @ExampleObject(name = "applicant equals operation", value = "{\"applicant\":\"equals:123\"}")
 	            	    },
-	            	    description = "Enabled filters: actionNumber, propertyOwner, applicant"
+	            	    description = "Enabled filters: actionNumber, propertyOwner, derivativeStatus, applicant"
 	            	)
 	            @RequestParam Map<String, String> filters) {
 

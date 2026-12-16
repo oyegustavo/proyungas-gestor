@@ -6,9 +6,8 @@ import java.util.List;
 
 import org.springframework.stereotype.Component;
 
-import ar.org.proyungas.application.action.get.bycriteria.ActionByCriteriaFinderMapper;
-import ar.org.proyungas.domain.models.Action;
-import ar.org.proyungas.domain.output.action.ActionByCriteriaFinderOutputPort;
+import ar.org.proyungas.domain.models.TechnicalEvaluation;
+import ar.org.proyungas.domain.output.evaluation.TechnicalEvaluationByCriteriaFinderOutputPort;
 import ar.org.proyungas.shared.infrastructure.utils.Filter;
 import ar.org.proyungas.shared.infrastructure.utils.FilterBuilder;
 import ar.org.proyungas.shared.infrastructure.utils.FilterUtils;
@@ -20,11 +19,11 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class TechnicalEvaluationByCriteriaFinderUseCase implements TechnicalEvaluationByCriteriaFinder{
 
-    private final ActionByCriteriaFinderOutputPort actionByCriteriaFinderOutputPort;
-    private final ActionByCriteriaFinderMapper mapper;
+    private final TechnicalEvaluationByCriteriaFinderOutputPort outputPort;
+    private final TechnicalEvaluationByCriteriaFinderMapper mapper;
 
     private static final List<String> ALLOWED_FILTERS =
-            Collections.unmodifiableList(Arrays.asList("actionNumber", "propertyOwner", "applicant"));
+            Collections.unmodifiableList(Arrays.asList("technician", "result"));
 
 	@Override
 	public PageResult<TechnicalEvaluationByCriteriaFinderResult> perform(
@@ -33,10 +32,8 @@ public class TechnicalEvaluationByCriteriaFinderUseCase implements TechnicalEval
 
         List<Filter> filters = new FilterBuilder().build(query.getFilters());
 
-        PageDomain<Action> userPage = actionByCriteriaFinderOutputPort.perform(query.getPage(), query.getSize(), filters);
+        PageDomain<TechnicalEvaluation> userPage = outputPort.perform(query.getPage(), query.getSize(), filters);
 
-//        return mapper.toResult(userPage);
-        return null;
+        return mapper.toResult(userPage);
 	}
-
 }

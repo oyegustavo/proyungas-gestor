@@ -69,6 +69,7 @@ public class VectorialLayerStatusUpdateUseCase implements VectorialLayerStatusUp
         VectorialLayer current = vectorialLayerByIdFinderOutputPort.perform(vectorialLayerId);
         String currentStatus = current.getCurrentStatus();
         String requestedStatus = command.getStatus();
+        String observation = command.getObservation();
 
         if (!isTransitionAllowed(requestedStatus, currentStatus)) {
             log.error("Invalid Status Progression: {} → {}", currentStatus, requestedStatus);
@@ -80,7 +81,7 @@ public class VectorialLayerStatusUpdateUseCase implements VectorialLayerStatusUp
             throw new InvalidStatusProgressionException(ErrorCode.INVALID_STATUS_PROGRESSION_ERROR);
         }
 
-        VectorialLayer updated = current.withCurrentStatus(requestedStatus);
+        VectorialLayer updated = current.withCurrentStatus(requestedStatus).withObservation(observation);
 
         if (requestedStatus.equals(status.getOmmited()) && Boolean.FALSE.equals(current.getReinstatedFromOmitted())) {
             updated = updated.withReinstatedFromOmitted(true);

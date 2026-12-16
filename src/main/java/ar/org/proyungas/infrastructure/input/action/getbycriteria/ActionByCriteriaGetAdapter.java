@@ -28,50 +28,35 @@ import lombok.extern.slf4j.Slf4j;
 @RequestMapping("/action")
 @AllArgsConstructor
 public class ActionByCriteriaGetAdapter {
-	   private final ActionByCriteriaFinder actionByCriteriaFinder;
-	    private final ActionByCriteriaGetMapper mapper;
-	    
-	    @Operation(summary = "List Action", tags = "Action")
-	    @ApiResponses(value = {
-	            @ApiResponse(responseCode = "200", description = "Data sent ok"),
-	            @ApiResponse(responseCode = "400", description = "Bad Request", content = @Content),
-	            @ApiResponse(responseCode = "401", description = "Unauthorized", content = @Content),
-	            @ApiResponse(responseCode = "403", description = "Forbidden", content = @Content),
-	            @ApiResponse(responseCode = "500", description = "Internal Error", content = @Content),
-	            @ApiResponse(responseCode = "503", description = "Service unavailable", content = @Content)
-	    })
-	    @GetMapping("/filter")
-	    public ResponseEntity<PageResult<ActionByCriteriaGetResponse>> perform(
-	            @RequestParam(name = "size", required = false, defaultValue = "10") int size,
-	            @RequestParam(name = "page", required = false, defaultValue = "1") int page,
-	            @Parameter(
-	            	    explode = Explode.TRUE,
-	            	    in = ParameterIn.QUERY,
-	            	    name = "queryParams",
-	            	    schema = @Schema(type = "object"),
-	            	    examples = {
-	            	        @ExampleObject(name = "actionNumber contains operation", value = "{\"actionNumber\":\"contains:Alf\"}"),
-	            	        @ExampleObject(name = "propertyOwner equals operation", value = "{\"propertyOwner\":\"equals:12-34567876-9\"}"),
-	            	        @ExampleObject(name = "derivativeStatus equals operation", value = "{\"derivativeStatus\":\"equals:PENDING\"}"),
-	            	        @ExampleObject(name = "applicant equals operation", value = "{\"applicant\":\"equals:123\"}")
-	            	    },
-	            	    description = "Enabled filters: actionNumber, propertyOwner, derivativeStatus, applicant"
-	            	)
-	            @RequestParam Map<String, String> filters) {
 
+	private final ActionByCriteriaFinder actionByCriteriaFinder;
+	private final ActionByCriteriaGetMapper mapper;
 
-	        log.info("Calling GET /action/filter/ with page {}, size {} and filters {}", page, size, filters);
+	@Operation(summary = "List Action", tags = "Action")
+	@ApiResponses(value = { @ApiResponse(responseCode = "200", description = "Data sent ok"),
+			@ApiResponse(responseCode = "400", description = "Bad Request", content = @Content),
+			@ApiResponse(responseCode = "401", description = "Unauthorized", content = @Content),
+			@ApiResponse(responseCode = "403", description = "Forbidden", content = @Content),
+			@ApiResponse(responseCode = "500", description = "Internal Error", content = @Content),
+			@ApiResponse(responseCode = "503", description = "Service unavailable", content = @Content) })
+	@GetMapping("/filter")
+	public ResponseEntity<PageResult<ActionByCriteriaGetResponse>> perform(
+			@RequestParam(name = "size", required = false, defaultValue = "10") int size,
+			@RequestParam(name = "page", required = false, defaultValue = "1") int page,
+			@Parameter(explode = Explode.TRUE, in = ParameterIn.QUERY, name = "queryParams", schema = @Schema(type = "object"), examples = {
+					@ExampleObject(name = "actionNumber contains operation", value = "{\"actionNumber\":\"contains:Alf\"}"),
+					@ExampleObject(name = "propertyOwner equals operation", value = "{\"propertyOwner\":\"equals:12-34567876-9\"}"),
+					@ExampleObject(name = "derivativeStatus equals operation", value = "{\"derivativeStatus\":\"equals:PENDING\"}"),
+					@ExampleObject(name = "applicant equals operation", value = "{\"applicant\":\"equals:123\"}") }, description = "Enabled filters: actionNumber, propertyOwner, derivativeStatus, applicant") @RequestParam Map<String, String> filters) {
 
-	        ActionByCriteriaFinderQuery query = buildQuery(page, size, filters);
+		log.info("Calling GET /action/filter/ with page {}, size {} and filters {}", page, size, filters);
 
-	        return ResponseEntity.ok(mapper.toResponse(actionByCriteriaFinder.perform(query)));
-	    }
+		ActionByCriteriaFinderQuery query = buildQuery(page, size, filters);
 
-	    private ActionByCriteriaFinderQuery buildQuery(Integer page, Integer size, Map<String, String> filters) {
-	        return ActionByCriteriaFinderQuery.builder()
-	                .size(size)
-	                .page(page)
-	                .filters(filters)
-	                .build();
-	    }
+		return ResponseEntity.ok(mapper.toResponse(actionByCriteriaFinder.perform(query)));
+	}
+
+	private ActionByCriteriaFinderQuery buildQuery(Integer page, Integer size, Map<String, String> filters) {
+		return ActionByCriteriaFinderQuery.builder().size(size).page(page).filters(filters).build();
+	}
 }

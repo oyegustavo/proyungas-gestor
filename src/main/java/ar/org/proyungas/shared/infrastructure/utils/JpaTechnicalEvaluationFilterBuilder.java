@@ -11,18 +11,16 @@ public class JpaTechnicalEvaluationFilterBuilder {
     private final Map<String, String> translations =
         Collections.unmodifiableMap(
             Stream.of(
-                new AbstractMap.SimpleEntry<>("actionNumber", "actionNumber"),
-                new AbstractMap.SimpleEntry<>("propertyOwner", "propertyOwner"),
-                new AbstractMap.SimpleEntry<>("applicant", "applicant.id")
+                new AbstractMap.SimpleEntry<>("technician", "technician"),
+                new AbstractMap.SimpleEntry<>("result", "result")
             ).collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue))
         );
 
     private final Map<String, JpaFormatter> formatters =
         Collections.unmodifiableMap(
             Stream.of(
-                new AbstractMap.SimpleEntry<>("actionNumber", new JpaStringFormatter()),
-                new AbstractMap.SimpleEntry<>("propertyOwner", new JpaStringFormatter()),
-                new AbstractMap.SimpleEntry<>("applicant", new JpaIntegerFormatter())
+                new AbstractMap.SimpleEntry<>("technician", new JpaStringFormatter()),
+                new AbstractMap.SimpleEntry<>("result", new JpaStringFormatter())
             ).collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue))
         );
 

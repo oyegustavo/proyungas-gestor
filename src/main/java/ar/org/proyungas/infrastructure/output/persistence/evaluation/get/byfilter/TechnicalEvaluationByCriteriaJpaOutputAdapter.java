@@ -20,7 +20,7 @@ import ar.org.proyungas.shared.infrastructure.input.ErrorCode;
 import ar.org.proyungas.shared.infrastructure.input.InvalidFilterException;
 import ar.org.proyungas.shared.infrastructure.utils.Filter;
 import ar.org.proyungas.shared.infrastructure.utils.JpaFilter;
-import ar.org.proyungas.shared.infrastructure.utils.JpaFilterBuilder;
+import ar.org.proyungas.shared.infrastructure.utils.JpaTechnicalEvaluationFilterBuilder;
 import ar.org.proyungas.shared.infrastructure.utils.PageDomain;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -37,7 +37,7 @@ public class TechnicalEvaluationByCriteriaJpaOutputAdapter implements TechnicalE
 	@Override
 	public PageDomain<TechnicalEvaluation> perform(Integer page, Integer size, List<Filter> filters) {
 	     try {
-	            log.info("Searching users by filters {}, page {} and size {}", filters, page, size);
+	            log.info("Searching Technical Evaluation by filters {}, page {} and size {}", filters, page, size);
 
 	            List<JpaFilter> jpaFilters = buildJpaFilters(filters);
 	            Specification<TechnicalEvaluationEntity> specification = getFiltersSpecification(jpaFilters);
@@ -63,7 +63,7 @@ public class TechnicalEvaluationByCriteriaJpaOutputAdapter implements TechnicalE
 	}
 	
 	 private List<JpaFilter> buildJpaFilters(List<Filter> filters) {
-	        JpaFilterBuilder builder = new JpaFilterBuilder();
+		 JpaTechnicalEvaluationFilterBuilder builder = new JpaTechnicalEvaluationFilterBuilder();
 
 	        return filters.stream().map(builder::build)
 	                .collect(Collectors.toList());

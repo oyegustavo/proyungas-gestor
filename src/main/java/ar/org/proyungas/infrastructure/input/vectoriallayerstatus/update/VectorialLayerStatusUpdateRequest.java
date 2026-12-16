@@ -13,4 +13,5 @@ import lombok.Setter;
 @NoArgsConstructor
 public class VectorialLayerStatusUpdateRequest {
 	String status;
+	String observation;
 }
